@@ -1,10 +1,10 @@
-## 1.0.3 （HAR 候选）
-
 ## 1.0.4 （HAR 候选，尚未发布）
 
 - 最低HarmonyOS兼容版本降至API20（6.0.0），target保持API22（6.0.2）；Maven仍为已发布1.0.3。
 - 保持HUKS密文、namespace/alias、随机nonce、持久journal及传感器/Module生命周期行为，Renderer仍精确2.29.1。
 - SDK打包、产物最低版本与精确消费另验，旧版发布和设备记录不能代算本轮。
+
+## 1.0.3 （HAR 候选）
 
 - 补齐包内当前版本更新记录，修复 OHPM 提交时缺少当前版本 CHANGELOG 的拒绝。
 - 延续上一版组件能力及宿主可选的 Kuikly Renderer 范围；API、厂商依赖与生命周期行为不变。

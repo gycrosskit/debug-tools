@@ -44,7 +44,7 @@ hvigorfile.ts[EV4T]: F:将 OHOS 根工程绑定到官方 appTasks | R:code:ohos/
 oh-package.json5[FV3T]: F:声明 OHOS 原生根工程模型与描述 | R:code:ohos/debug-tools-native/oh-package.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/debug-tools-native/===
-CHANGELOG.md[SO4T]: F:按精确HAR版本标题记录最低API候选与HUKS桥能力 | R:code:ohos/debug-tools-native/README.md | A:- | S:1.0.4不改变namespace与alias，版本后空格供发布门禁识别
+CHANGELOG.md[SO4T]: F:分版本记录API20 HAR候选和HUKS桥历史能力 | R:code:ohos/debug-tools-native/README.md | A:- | S:1.0.4保留namespace与alias；精确版本后空格供发布门禁识别，旧版本正文不归入新版本
 Index.ets[EO7T]: F:公开 native Module、安全 Store 和摇动器的 HAR 入口 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugStore.ets,code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:GycDebugToolsModule,GycDebugStore,GycDebugStoreOptions,GycDebugShakeDetector | S:宿主单独完成 Renderer 和 Page Module 两端注册
 LICENSE[SG3M]: F:随 HAR 分发 Apache 2.0 授权条款与免责说明 | R:code:LICENSE | A:- | S:-
 README.md[SO7T]: F:说明API20 HAR候选安装、原生注册和安全存储生命周期 | R:code:docs/接入指南.md | A:- | S:Token只存HUKS密文；升级继续注入原namespace与alias，产物和设备分别验收
