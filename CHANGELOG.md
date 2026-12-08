@@ -1,5 +1,11 @@
 # 更新日志
 
+## HAR 1.0.4（候选，尚未发布）
+
+- 最低HarmonyOS兼容版本降至API20（6.0.0），target保持API22（6.0.2）；Maven仍为已发布1.0.3。
+- 保持HUKS密文、namespace/alias、随机nonce、持久journal及传感器/Module生命周期行为，Renderer仍精确2.29.1。
+- SDK打包、产物最低版本与精确消费另验，旧版发布和设备记录不能代算本轮。
+
 ## 1.0.3（Maven）
 
 - Maven 默认版本和独立消费者对齐现有 HAR/OHPM `1.0.3`，不重发 HAR、不新增 Pod/SPM。
