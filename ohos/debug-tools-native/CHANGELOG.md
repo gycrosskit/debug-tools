@@ -1,6 +1,6 @@
 ## 1.0.3 （HAR 候选）
 
-## HAR 1.0.4（候选，尚未发布）
+## 1.0.4 （HAR 候选，尚未发布）
 
 - 最低HarmonyOS兼容版本降至API20（6.0.0），target保持API22（6.0.2）；Maven仍为已发布1.0.3。
 - 保持HUKS密文、namespace/alias、随机nonce、持久journal及传感器/Module生命周期行为，Renderer仍精确2.29.1。

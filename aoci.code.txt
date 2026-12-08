@@ -4,7 +4,7 @@
 .gitattributes[FC4T]: F:以 LF 检出保持 AOCI 源码字节指纹跨平台稳定 | R:- | A:- | S:-
 .gitignore[FC4T]: F:忽略 Gradle、OHOS 和机器专属开发配置 | R:- | A:- | S:本机 Codex MCP 配置还须从 AOCI Scope 排除
 AGENTS.md[SW8S]: F:规定 Bug 上报的防重状态、凭据隔离与 AOCI 认知维护 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportRepository.kt | A:- | S:超时、取消或丢回执后不得自动重发；本机落盘失败不能让已创建 Bug 重新 POST
-CHANGELOG.md[SO5T]: F:记录Maven与HAR版本及桥接和安全存储历史 | R:code:README.md | A:- | S:API20只发布HAR候选，历史准备状态按原日期解释
+CHANGELOG.md[SO5T]: F:按精确版本标题记录Maven HAR及安全存储桥历史 | R:code:README.md | A:- | S:API20仅发布HAR候选，历史准备状态按原时点解释
 LICENSE[SG3M]: F:声明 Apache 2.0 分发许可及免责条款 | R:- | A:- | S:-
 README.md[SO8S]: F:介绍三端Bug上报、手动恢复和各渠道精确版本边界 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:UNKNOWN须人工核查，宿主持有准入与采集；API20 HAR候选不升级Maven，公开消费不代验设备和禅道写入
 SHA256SUMS[OV4T]: F:保存历史 debug-tools Maven 归档的 SHA256 摘要 | R:code:docs/版本记录.md | A:- | S:摘要文件不自动证明当前候选或所有渠道字节
@@ -44,7 +44,7 @@ hvigorfile.ts[EV4T]: F:将 OHOS 根工程绑定到官方 appTasks | R:code:ohos/
 oh-package.json5[FV3T]: F:声明 OHOS 原生根工程模型与描述 | R:code:ohos/debug-tools-native/oh-package.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/debug-tools-native/===
-CHANGELOG.md[SO4T]: F:记录HAR最低API候选与桥参数及HUKS草稿能力历史 | R:code:ohos/debug-tools-native/README.md | A:- | S:1.0.4不改变namespace与alias，渠道回执另核
+CHANGELOG.md[SO4T]: F:按精确HAR版本标题记录最低API候选与HUKS桥能力 | R:code:ohos/debug-tools-native/README.md | A:- | S:1.0.4不改变namespace与alias，版本后空格供发布门禁识别
 Index.ets[EO7T]: F:公开 native Module、安全 Store 和摇动器的 HAR 入口 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugStore.ets,code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:GycDebugToolsModule,GycDebugStore,GycDebugStoreOptions,GycDebugShakeDetector | S:宿主单独完成 Renderer 和 Page Module 两端注册
 LICENSE[SG3M]: F:随 HAR 分发 Apache 2.0 授权条款与免责说明 | R:code:LICENSE | A:- | S:-
 README.md[SO7T]: F:说明API20 HAR候选安装、原生注册和安全存储生命周期 | R:code:docs/接入指南.md | A:- | S:Token只存HUKS密文；升级继续注入原namespace与alias，产物和设备分别验收
