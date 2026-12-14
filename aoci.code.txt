@@ -3,7 +3,7 @@
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/===
 .gitattributes[FC4T]: F:以 LF 检出保持 AOCI 源码字节指纹跨平台稳定 | R:- | A:- | S:-
 .gitignore[FC4T]: F:忽略 Gradle、OHOS 和机器专属开发配置 | R:- | A:- | S:本机 Codex MCP 配置还须从 AOCI Scope 排除
-AGENTS.md[SW8S]: F:规定 Bug 上报的防重状态、凭据隔离与 AOCI 认知维护 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportRepository.kt | A:- | S:超时、取消或丢回执后不得自动重发；本机落盘失败不能让已创建 Bug 重新 POST
+AGENTS.md[SW8T]: F:区分自动评审与专项核查，规定 Bug 上报防重、凭据隔离和 AOCI 维护 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportRepository.kt | A:- | S:远端创建或上传前先持久化未知状态，超时、取消、丢回执及创建后的本机落盘失败都不能触发重复提交
 CHANGELOG.md[SO5T]: F:记录Maven HAR及安全存储桥历史并以精确本轮标题标识候选 | R:code:README.md | A:- | S:API20仅发布HAR候选，历史版本标题与准备状态保持原样
 LICENSE[SG3M]: F:声明 Apache 2.0 分发许可及免责条款 | R:- | A:- | S:-
 README.md[SO8S]: F:介绍三端Bug上报、手动恢复和各渠道精确版本边界 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:UNKNOWN须人工核查，宿主持有准入与采集；API20 HAR候选不升级Maven，公开消费不代验设备和禅道写入
