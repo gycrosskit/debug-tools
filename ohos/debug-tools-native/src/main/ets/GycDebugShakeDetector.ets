@@ -1,3 +1,4 @@
+import { systemDateTime } from '@kit.BasicServicesKit';
 import { sensor } from '@kit.SensorServiceKit';
 
 /** 所属 ArkTS Context 串行启停；100ms 采样、2.7g 阈值、1200ms 冷却，只释放自己的 sensor 回调。 */
@@ -5,7 +6,7 @@ export class GycDebugShakeDetector {
   private started: boolean = false;
   private closed: boolean = false;
   private generation: number = 0;
-  private lastTriggerMillis: number = 0;
+  private lastTriggerMillis: number | undefined;
   private handler: ((data: sensor.AccelerometerResponse) => void) | null = null;
 
   /** STARTED 为注册成功，onShake 在原生回调 Context 执行；重复 start 不替换回调。 */
@@ -21,8 +22,10 @@ export class GycDebugShakeDetector {
     const handler = (data: sensor.AccelerometerResponse): void => {
       if (!this.started || generation !== this.generation) return;
       const force = Math.sqrt(data.x * data.x + data.y * data.y + data.z * data.z) / 9.80665;
-      const time = data.timestamp / 1000000;
-      if (!Number.isFinite(force) || force < 2.7 || time - this.lastTriggerMillis < 1200) return;
+      if (!Number.isFinite(force) || force < 2.7) return;
+      // 部分模拟器的传感器时间戳按毫秒递增，统一用系统启动后的毫秒数计算冷却。
+      const time = systemDateTime.getUptime(systemDateTime.TimeType.STARTUP);
+      if (this.lastTriggerMillis !== undefined && time - this.lastTriggerMillis < 1200) return;
       this.lastTriggerMillis = time;
       onShake();
     };

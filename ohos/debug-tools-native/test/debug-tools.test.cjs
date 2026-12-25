@@ -100,13 +100,52 @@ test('cancelled queued and in-flight writes cannot start a new preferences commi
   assert.equal(f.sessions.size, 0);
 });
 
+function shakeDetector(sensor, uptime = () => 1500) {
+  const systemDateTime = { TimeType: { STARTUP: 0 }, getUptime(type) {
+    assert.equal(type, this.TimeType.STARTUP);
+    return uptime();
+  } };
+  return load('GycDebugShakeDetector', {
+    '@kit.SensorServiceKit': { sensor }, '@kit.BasicServicesKit': { systemDateTime }
+  });
+}
+
+test('shake cooldown follows uptime across re-registration despite emulator timestamps', () => {
+  let emit, now = 113308, shakes = 0;
+  const sensor = { SensorId: { ACCELEROMETER: 1 }, getSingleSensorSync() {},
+    on(_, handler) { emit = handler; }, off() { emit = null; } };
+  const Detector = shakeDetector(sensor, () => now);
+  const detector = new Detector();
+  const start = () => assert.equal(detector.start(() => shakes++), 'STARTED');
+  const sample = { x: 30, y: 0, z: 0, timestamp: 1798166680875 };
+  start();
+  emit(sample);
+  assert.equal(shakes, 1);
+  const old = emit;
+  detector.stop();
+  start();
+  now += 1199;
+  emit({ ...sample, timestamp: sample.timestamp + 2000000000 });
+  assert.equal(shakes, 1);
+  now++;
+  old(sample);
+  emit({ ...sample, x: 9.8 });
+  assert.equal(shakes, 1);
+  emit({ ...sample, timestamp: 1798166682075 });
+  assert.equal(shakes, 2);
+  now += 3100;
+  emit(sample);
+  assert.equal(shakes, 3);
+  detector.close();
+});
+
 test('shake uses gravity units and cooldown, unregisters its own callback, and never resurrects closed detector', () => {
   const handlers = new Set();
   let failedOff = false;
   const sensor = { SensorId: { ACCELEROMETER: 1 }, getSingleSensorSync: () => ({}),
     on: (_, handler, options) => { assert.equal(options.interval, 100000000); handlers.add(handler); },
     off: (_, handler) => { if (failedOff) throw Error('off failed'); handlers.delete(handler); } };
-  const Detector = load('GycDebugShakeDetector', { '@kit.SensorServiceKit': { sensor } });
+  const Detector = shakeDetector(sensor);
   const detector = new Detector();
   let shakes = 0;
   assert.equal(detector.start(() => shakes++), 'STARTED');
@@ -137,7 +176,7 @@ test('native module destruction revokes pending store owner and shake delivery',
   const handlers = new Set();
   const sensor = { SensorId: { ACCELEROMETER: 1 }, getSingleSensorSync: () => ({}),
     on: (_, handler) => handlers.add(handler), off: (_, handler) => handlers.delete(handler) };
-  const Detector = load('GycDebugShakeDetector', { '@kit.SensorServiceKit': { sensor } });
+  const Detector = shakeDetector(sensor);
   class Base { constructor() { this.controller = { getUIAbilityContext: () => ({}) }; } onDestroy() {} }
   const Native = load('GycDebugToolsModule', { '@kuikly-open/render': { KuiklyRenderBaseModule: Base },
     './GycDebugStore': { GycDebugStore: f.Store }, './GycDebugShakeDetector': { GycDebugShakeDetector: Detector } });

@@ -4,9 +4,9 @@
 .gitattributes[FC4T]: F:以 LF 检出保持 AOCI 源码字节指纹跨平台稳定 | R:- | A:- | S:-
 .gitignore[FC4T]: F:忽略 Gradle、OHOS 和机器专属开发配置 | R:- | A:- | S:本机 Codex MCP 配置还须从 AOCI Scope 排除
 AGENTS.md[SW8T]: F:区分自动评审与专项核查，规定 Bug 上报防重、凭据隔离和 AOCI 维护 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportRepository.kt | A:- | S:远端创建或上传前先持久化未知状态，超时、取消、丢回执及创建后的本机落盘失败都不能触发重复提交
-CHANGELOG.md[SO5T]: F:记录Maven HAR及安全存储桥历史并以精确本轮标题标识候选 | R:code:README.md | A:- | S:API20仅发布HAR候选，历史版本标题与准备状态保持原样
+CHANGELOG.md[SO5T]: F:记录Maven HAR及安全存储桥历史并以精确本轮标题标识候选 | R:code:README.md | A:- | S:1.0.5仅为鸿蒙HAR候选，修复模拟器重复摇动，保留历史发布状态
 LICENSE[SG3M]: F:声明 Apache 2.0 分发许可及免责条款 | R:- | A:- | S:-
-README.md[SO8S]: F:介绍三端Bug上报、手动恢复和各渠道精确版本边界 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:UNKNOWN须人工核查，宿主持有准入与采集；API20 HAR候选不升级Maven，公开消费不代验设备和禅道写入
+README.md[SO8S]: F:介绍三端Bug上报、手动恢复和各渠道精确版本边界 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:UNKNOWN须人工核查，宿主持有准入与采集。鸿蒙单调计时只更新HAR，不升级Maven，公开消费不代验设备和禅道写入
 SHA256SUMS[OV4T]: F:保存历史 debug-tools Maven 归档的 SHA256 摘要 | R:code:docs/版本记录.md | A:- | S:摘要文件不自动证明当前候选或所有渠道字节
 build.gradle.kts[FV7T]: F:构建根 KMP core 与 Android/iOS ViewModel 共享源集并发布完整变体 | R:code:debug-tools-kuikly/build.gradle.kts | A:- | S:公开签名所含 Ktor、协程和序列化必须保持 api；sender 源码另编入 Android unit 回归
 gradle.properties[FV4T]: F:配置 Gradle 堆、UTF-8、AndroidX 与 Kotlin 格式偏好 | R:- | A:- | S:-
@@ -23,10 +23,10 @@ build.gradle.kts[FV7T]: F:构建仅 OHOS 的 Kuikly 薄桥并传递根 core API 
 DebugToolsModule.kt[IO9S]: F:把 Page scope 的存储和摇动操作桥接到 OHOS native 并管理可取消回调 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:DebugToolsModule,DebugToolsModule.NAME | S:同一 Kuikly Context 串行使用；20秒超时不保证撤销已开始 IO；预存 callback ref 处理同步回执；dispose 先终止本地等待再尽力原生清理
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/docs/===
-功能与平台差异.md[SO8T]: F:维护三端Bug上报、存储、摇动与恢复及SDK验收合同 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportController.kt | A:- | S:HAR候选只降最低API；历史测试数量与跳过不套作当前通过，安全存储和设备分别验收
+功能与平台差异.md[SO8T]: F:维护三端Bug上报、存储、摇动与恢复及SDK验收合同 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportController.kt | A:- | S:鸿蒙仅更新HAR最低版本和冷却时钟。历史测试数量与跳过不套作当前通过，安全存储和设备分别验收
 完整审查.md[SO6T]: F:保留rc.3源码审查修复与不可变产物、历史远程消费证据 | R:code:docs/版本记录.md | A:- | S:逐文件职责转交AOCI，旧审核与消费状态不能推导当前Registry或设备验收
-开发与验证.md[SV7M]: F:提供受管构建、桥接轻量回归与分版本产物消费验收 | R:code:verification/test_debug_tools_bridge.py,code:scripts/build.sh | A:- | S:API20须核对最终HAR最低版本；Keychain Ignore和替身不能代替系统服务实测
-接入指南.md[SO8S]: F:定义宿主装配、凭据隔离、Page owner与UNKNOWN恢复接线 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportRepository.kt | A:- | S:清凭据保留草稿和journal；切账号先撤销旧owner，未知提交不得换reportId重发；最低声明非产物证明
+开发与验证.md[SV7M]: F:提供受管构建、桥接轻量回归与分版本产物消费验收 | R:code:verification/test_debug_tools_bridge.py,code:scripts/build.sh | A:- | S:覆盖模拟器时间戳偏差与重新注册冷却边界，替身不能代替系统服务实测，最低API需核对实际HAR
+接入指南.md[SO8S]: F:定义宿主装配、凭据隔离、Page owner与UNKNOWN恢复接线 | R:code:src/commonMain/kotlin/com/dgtang/debugtools/bugreport/BugReportRepository.kt | A:- | S:停用不重置单调计时冷却。清凭据保留草稿和journal，切账号先撤销旧owner，未知提交不得换reportId重发
 版本记录.md[SO5T]: F:保存 RC 与早期版本的修复、发布坐标和远程消费记录 | R:code:docs/开发与验证.md | A:- | S:每版证据绑定原 SHA 与渠道，不能累加为本轮通过
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/gradle/===
@@ -39,22 +39,22 @@ gradle-wrapper.properties[FV5T]: F:固定 Gradle 8.11.1 分发位置与 SHA256 |
 app.json5[FV4T]: F:声明 OHOS 原生工程包名及应用版本和资源引用 | R:code:ohos/build-profile.json5 | A:- | S:工程应用版本不等于 OHPM 产品版本
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/===
-build-profile.json5[FV6T]: F:为DebugToolsNative注册最低API20的默认Harmony产品 | R:code:ohos/debug-tools-native/build-profile.json5 | A:- | S:target保持API22，只降compatible；配置不证明真机HUKS或传感器通过
+build-profile.json5[FV6T]: F:为DebugToolsNative注册最低API14的默认Harmony产品 | R:code:ohos/debug-tools-native/build-profile.json5 | A:- | S:target保持API22，只降compatible；配置不证明真机HUKS或传感器通过
 hvigorfile.ts[EV4T]: F:将 OHOS 根工程绑定到官方 appTasks | R:code:ohos/build-profile.json5 | A:- | S:-
 oh-package.json5[FV3T]: F:声明 OHOS 原生根工程模型与描述 | R:code:ohos/debug-tools-native/oh-package.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/debug-tools-native/===
-CHANGELOG.md[SO4T]: F:分版本记录API20 HAR候选和HUKS桥历史能力 | R:code:ohos/debug-tools-native/README.md | A:- | S:1.0.4保留namespace与alias；精确版本后空格供发布门禁识别，旧版本正文不归入新版本
+CHANGELOG.md[SO4T]: F:分版本记录API14 HAR候选和HUKS桥历史能力 | R:code:ohos/debug-tools-native/README.md | A:- | S:1.0.5使用启动时间计时，保留namespace与alias，候选标题单独占行供门禁识别
 Index.ets[EO7T]: F:公开 native Module、安全 Store 和摇动器的 HAR 入口 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugStore.ets,code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:GycDebugToolsModule,GycDebugStore,GycDebugStoreOptions,GycDebugShakeDetector | S:宿主单独完成 Renderer 和 Page Module 两端注册
 LICENSE[SG3M]: F:随 HAR 分发 Apache 2.0 授权条款与免责说明 | R:code:LICENSE | A:- | S:-
-README.md[SO7T]: F:说明API20 HAR候选安装、原生注册和安全存储生命周期 | R:code:docs/接入指南.md | A:- | S:Token只存HUKS密文；升级继续注入原namespace与alias，产物和设备分别验收
+README.md[SO7T]: F:说明API14 HAR候选安装、原生注册和安全存储生命周期 | R:code:docs/接入指南.md | A:- | S:Token只存HUKS密文，升级继续注入原namespace与alias。重新注册不重置1200ms冷却
 build-profile.json5[FV5T]: F:为 DebugToolsNative HAR 声明 stageMode 默认目标 | R:code:ohos/build-profile.json5 | A:- | S:-
 hvigorfile.ts[EV5T]: F:使用官方 harTasks 构建原生 Debug Tools 模块 | R:code:ohos/debug-tools-native/build-profile.json5 | A:- | S:-
 oh-package-lock.json5[FV6T]: F:锁定 Kuikly Renderer 2.29.1 HAR 摘要与本地 native 类型依赖 | R:code:ohos/debug-tools-native/oh-package.json5 | A:- | S:宿主 Renderer 需统一精确版本，锁文件不能代替 API 与设备兼容验收
-oh-package.json5[FV7T]: F:声明debug-tools-native 1.0.4入口与Renderer依赖 | R:code:ohos/debug-tools-native/Index.ets | A:- | S:Renderer保持精确2.29.1，HAR版本独立于Maven
+oh-package.json5[FV7T]: F:声明debug-tools-native 1.0.5入口与Renderer依赖 | R:code:ohos/debug-tools-native/Index.ets | A:- | S:Renderer保持精确2.29.1，HAR版本独立于Maven
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/debug-tools-native/src/main/ets/===
-GycDebugShakeDetector.ets[IH8T]: F:注册加速度传感器并执行阈值、冷却及 generation 迟回调隔离 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:GycDebugShakeDetector | S:2.7g/1200ms、100ms采样；timestamp 纳秒转毫秒；stop 保留冷却且 off 失败保留句柄，close 后永不复活
+GycDebugShakeDetector.ets[IH8T]: F:注册加速度传感器并执行阈值、冷却及 generation 迟回调隔离 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:GycDebugShakeDetector | S:2.7g阈值、100ms采样、1200ms冷却。使用系统启动毫秒数，不能依赖模拟器传感器时间戳单位。stop保留冷却且off失败保留句柄，close后不可恢复
 GycDebugStore.ets[PS9S]: F:以 HUKS AES256-GCM 安全保存 Token 并串行持久化工作区记录 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugToolsModule.ets | A:GycDebugStore,GycDebugStoreOptions | S:同 alias 共享队列；每次随机12字节nonce与namespace AAD；失败不降明文或删密钥；active 控制提交资格，flush 完成才成功；清凭据保留草稿和 journal
 GycDebugToolsModule.ets[IO9T]: F:分派带 requestId 的异步原生存储与摇动请求并在销毁时撤回所有权 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugStore.ets,code:debug-tools-kuikly/src/commonMain/kotlin/com/dgtang/debugtools/kuikly/DebugToolsModule.kt | A:GycDebugToolsModule | S:同实例配置不能换域；拒绝重复id和错类型；取消不保证回滚已开始IO；销毁停止sensor且不回显凭据或异常
 
@@ -62,7 +62,7 @@ GycDebugToolsModule.ets[IO9T]: F:分派带 requestId 的异步原生存储与摇
 module.json5[FV5T]: F:声明 DebugToolsNative HAR 及加速度传感器权限 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugShakeDetector.ets | A:- | S:宿主应用仍须按其运行权限配置接线
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/debug-tools-native/test/===
-debug-tools.test.cjs[TO8M]: F:用 ArkTS 转译与真实 Node 密码学替身验证 HUKS 存储及 sensor/module 生命周期 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugStore.ets | A:- | S:覆盖nonce、AAD、取消提交资格、同alias串行、HUKS失败恢复与销毁；替身不证明真机系统服务
+debug-tools.test.cjs[TO8M]: F:用 ArkTS 转译与真实 Node 密码学替身验证 HUKS 存储及 sensor/module 生命周期 | R:code:ohos/debug-tools-native/src/main/ets/GycDebugStore.ets,code:ohos/debug-tools-native/src/main/ets/GycDebugShakeDetector.ets | A:- | S:覆盖模拟器时间戳、1199ms和1200ms边界、旧回调隔离、nonce、AAD、同alias串行和销毁，替身不证明真机行为
 
 ===/Users/guoyang/.codex/worktrees/aoci-debug-tools/debug-tools/ohos/hvigor/===
 hvigor-config.json5[FV3T]: F:固定 Hvigor 模型并保留执行日志参数入口 | R:code:ohos/hvigorfile.ts | A:- | S:-
